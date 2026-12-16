@@ -1,0 +1,248 @@
+import { ExpenseCategory, LedgerState, YieldUnit } from '../types/ledger';
+
+export const EXPENSE_CATEGORIES: ExpenseCategory[] = [
+  'Seeds',
+  'Fertiliser',
+  'Labour',
+  'Equipment Rental',
+  'Other',
+];
+
+export const YIELD_UNITS: YieldUnit[] = ['Quintals', 'kg', 'Tonnes', 'Bags'];
+
+export const CURRENCY_OPTIONS = [
+  { symbol: '₹', label: '₹ (INR — Indian Rupee)' },
+  { symbol: '$', label: '$ (USD — US Dollar)' },
+  { symbol: '€', label: '€ (EUR — Euro)' },
+  { symbol: '£', label: '£ (GBP — British Pound)' },
+  { symbol: '৳', label: '৳ (BDT — Bangladeshi Taka)' },
+  { symbol: '₨', label: '₨ (NPR / PKR — Rupee)' },
+];
+
+export const SEASON_SUGGESTIONS = [
+  'Kharif 2026',
+  'Rabi 2026-27',
+  'Rabi 2025-26',
+  'Zaid 2026',
+  'Kharif 2025',
+];
+
+export function createSampleData(): LedgerState {
+  return {
+    cycles: [
+      {
+        id: 'cycle-paddy-kharif-2026',
+        cropName: 'Paddy (Basmati)',
+        season: 'Kharif 2026',
+        plotSizeAcres: 3.5,
+        currency: '₹',
+        createdAt: '2026-06-15T08:00:00.000Z',
+        estimatedHarvest: {
+          yieldQty: 52,
+          yieldUnit: 'Quintals',
+          estimatedRevenue: 114000,
+          notes: 'Expected ~15 qtl/acre at ₹2,190/qtl mandi rate.',
+          updatedAt: '2026-07-10T09:30:00.000Z',
+        },
+        actualHarvest: {
+          yieldQty: 56,
+          yieldUnit: 'Quintals',
+          actualRevenue: 126000,
+          saleDate: '2026-11-04',
+          buyerNotes: 'Sold 56 qtl Grade-A paddy at Karnal Mandi @ ₹2,250/qtl.',
+          updatedAt: '2026-11-05T14:20:00.000Z',
+        },
+      },
+      {
+        id: 'cycle-wheat-rabi-2025',
+        cropName: 'Wheat (HD-2967)',
+        season: 'Rabi 2025-26',
+        plotSizeAcres: 4.0,
+        currency: '₹',
+        createdAt: '2025-11-12T08:00:00.000Z',
+        estimatedHarvest: {
+          yieldQty: 68,
+          yieldUnit: 'Quintals',
+          estimatedRevenue: 154000,
+          notes: 'Estimated 17 qtl/acre based on previous winter yield.',
+          updatedAt: '2025-12-05T10:00:00.000Z',
+        },
+        actualHarvest: {
+          yieldQty: 64,
+          yieldUnit: 'Quintals',
+          actualRevenue: 145600,
+          saleDate: '2026-04-18',
+          buyerNotes: 'MSP procurement center delivery @ ₹2,275/qtl.',
+          updatedAt: '2026-04-19T11:15:00.000Z',
+        },
+      },
+      {
+        id: 'cycle-mustard-rabi-2026',
+        cropName: 'Mustard (RH-749)',
+        season: 'Rabi 2026-27',
+        plotSizeAcres: 2.5,
+        currency: '₹',
+        createdAt: '2026-10-20T08:00:00.000Z',
+        estimatedHarvest: {
+          yieldQty: 22,
+          yieldUnit: 'Quintals',
+          estimatedRevenue: 118000,
+          notes: 'Ongoing crop; harvest expected in late February.',
+          updatedAt: '2026-11-01T12:00:00.000Z',
+        },
+        actualHarvest: null,
+      },
+    ],
+    expenses: [
+      // Paddy (Kharif 2026) — Total ₹36,400
+      {
+        id: 'exp-1',
+        cycleId: 'cycle-paddy-kharif-2026',
+        date: '2026-06-18',
+        category: 'Seeds',
+        amount: 4800,
+        notes: 'Certified Pusa Basmati seed, 35 kg + nursery treatment',
+        createdAt: '2026-06-18T10:00:00.000Z',
+      },
+      {
+        id: 'exp-2',
+        cycleId: 'cycle-paddy-kharif-2026',
+        date: '2026-06-28',
+        category: 'Equipment Rental',
+        amount: 6500,
+        notes: 'Tractor puddling & rotavator hire (3.5 acres)',
+        createdAt: '2026-06-28T11:00:00.000Z',
+      },
+      {
+        id: 'exp-3',
+        cycleId: 'cycle-paddy-kharif-2026',
+        date: '2026-07-06',
+        category: 'Labour',
+        amount: 9500,
+        notes: 'Paddy transplanting crew (8 workers, 2 days)',
+        createdAt: '2026-07-06T16:00:00.000Z',
+      },
+      {
+        id: 'exp-4',
+        cycleId: 'cycle-paddy-kharif-2026',
+        date: '2026-08-02',
+        category: 'Fertiliser',
+        amount: 8200,
+        notes: 'DAP basal dose, Urea top dressing & Zinc sulphate',
+        createdAt: '2026-08-02T09:00:00.000Z',
+      },
+      {
+        id: 'exp-5',
+        cycleId: 'cycle-paddy-kharif-2026',
+        date: '2026-10-29',
+        category: 'Labour',
+        amount: 5000,
+        notes: 'Manual harvesting & bundling labour',
+        createdAt: '2026-10-29T17:00:00.000Z',
+      },
+      {
+        id: 'exp-6',
+        cycleId: 'cycle-paddy-kharif-2026',
+        date: '2026-11-02',
+        category: 'Other',
+        amount: 2400,
+        notes: 'Irrigation diesel & jute gunny bags for mandi',
+        createdAt: '2026-11-02T13:00:00.000Z',
+      },
+
+      // Wheat (Rabi 2025-26) — Total ₹31,800
+      {
+        id: 'exp-7',
+        cycleId: 'cycle-wheat-rabi-2025',
+        date: '2025-11-15',
+        category: 'Seeds',
+        amount: 5200,
+        notes: 'Foundation HD-2967 wheat seed, 160 kg',
+        createdAt: '2025-11-15T10:00:00.000Z',
+      },
+      {
+        id: 'exp-8',
+        cycleId: 'cycle-wheat-rabi-2025',
+        date: '2025-11-17',
+        category: 'Equipment Rental',
+        amount: 3400,
+        notes: 'Zero-till seed drill sowing rental',
+        createdAt: '2025-11-17T11:30:00.000Z',
+      },
+      {
+        id: 'exp-9',
+        cycleId: 'cycle-wheat-rabi-2025',
+        date: '2025-12-10',
+        category: 'Fertiliser',
+        amount: 7600,
+        notes: 'NPK 12:32:16 & Urea bags',
+        createdAt: '2025-12-10T09:15:00.000Z',
+      },
+      {
+        id: 'exp-10',
+        cycleId: 'cycle-wheat-rabi-2025',
+        date: '2026-01-22',
+        category: 'Labour',
+        amount: 9800,
+        notes: 'Irrigation rounds, herbicide spraying & loading labour',
+        createdAt: '2026-01-22T15:00:00.000Z',
+      },
+      {
+        id: 'exp-11',
+        cycleId: 'cycle-wheat-rabi-2025',
+        date: '2026-04-14',
+        category: 'Equipment Rental',
+        amount: 4000,
+        notes: 'Combine harvester & straw reaper charges',
+        createdAt: '2026-04-14T14:00:00.000Z',
+      },
+      {
+        id: 'exp-12',
+        cycleId: 'cycle-wheat-rabi-2025',
+        date: '2026-04-17',
+        category: 'Other',
+        amount: 1800,
+        notes: 'Canal irrigation fee & trolley transport to mandi',
+        createdAt: '2026-04-17T12:00:00.000Z',
+      },
+
+      // Mustard (Rabi 2026-27) — Ongoing, Total ₹15,150
+      {
+        id: 'exp-13',
+        cycleId: 'cycle-mustard-rabi-2026',
+        date: '2026-10-22',
+        category: 'Seeds',
+        amount: 1950,
+        notes: 'Hybrid RH-749 mustard seed, 4 kg',
+        createdAt: '2026-10-22T09:00:00.000Z',
+      },
+      {
+        id: 'exp-14',
+        cycleId: 'cycle-mustard-rabi-2026',
+        date: '2026-10-24',
+        category: 'Equipment Rental',
+        amount: 3600,
+        notes: 'Field preparation disc harrow & seed drill pass',
+        createdAt: '2026-10-24T10:30:00.000Z',
+      },
+      {
+        id: 'exp-15',
+        cycleId: 'cycle-mustard-rabi-2026',
+        date: '2026-11-12',
+        category: 'Fertiliser',
+        amount: 4200,
+        notes: 'Single Super Phosphate (SSP) & Sulphur granules',
+        createdAt: '2026-11-12T11:00:00.000Z',
+      },
+      {
+        id: 'exp-16',
+        cycleId: 'cycle-mustard-rabi-2026',
+        date: '2026-12-03',
+        category: 'Labour',
+        amount: 5400,
+        notes: 'Thinning, weeding & first irrigation watch',
+        createdAt: '2026-12-03T16:30:00.000Z',
+      },
+    ],
+  };
+}

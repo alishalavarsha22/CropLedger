@@ -1,0 +1,6 @@
+{
+  "name": "CropLedger",
+  "description": "A clean farm expense, harvest yield, and profitability ledger for small farmers across crops and seasons.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

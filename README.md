@@ -1,7 +1,7 @@
 # 🌾 CropLedger — Digital Farm Expense & Profitability Management
 
 > **Track:** AgriTech & Sustainable Agriculture (Intermediate)  
-> **Live Demo:** `[Paste your GitHub Pages / App URL here]`
+> **Live Demo:** `(https://cropledger.ai.studio/)`
 
 ---
 
